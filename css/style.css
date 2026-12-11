@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263746;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+#header {
+    background: linear-gradient(120deg, #102c44, #235575);
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 13px;
+    color: #c9dce9;
+    margin-top: 6px;
+}
+
+.header-info {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* TOOLBAR */
+
+#toolbar {
+    background: #1d405b;
+    padding: 10px 15px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#toolbar button {
+    background: #315b78;
+    color: white;
+    border: 1px solid #52758e;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+#toolbar button:hover,
+#toolbar button.active {
+    background: #1686b5;
+}
+
+/* WORKSPACE */
+
+#workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* SIDEBAR */
+
+#sidebar {
+    width: 310px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #ccd5df;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+#sidebar h2 {
+    font-size: 15px;
+    color: #ffffff;
+    background: #234b69;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 16px 0 10px;
+}
+
+#sidebar h2:first-child {
+    margin-top: 0;
+}
+
+#sidebar h3 {
+    font-size: 13px;
+    color: #234b69;
+    background: #edf2f7;
+    padding: 8px;
+    margin: 12px 0 6px;
+    border-left: 3px solid #3182ad;
+}
+
+#sidebar label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    padding: 8px 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#sidebar label:hover {
+    background: #eaf2f8;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #235575;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    gap: 5px;
+}
+
+#search-input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #bccbd7;
+    border-radius: 4px;
+    outline: none;
+}
+
+#search-input:focus {
+    border-color: #1686b5;
+}
+
+#search-button {
+    background: #235575;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* MAP */
+
+#map-container {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: #e6ebef;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* COORDINATES */
+
+#coordinates {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    box-shadow: 0 1px 5px #0002;
+    pointer-events: none;
+}
+
+#scale {
+    position: absolute;
+    bottom: 35px;
+    right: 15px;
+}
+
+/* LEGEND */
+
+#legend {
+    font-size: 12px;
+    padding: 8px;
+}
+
+#legend img {
+    max-width: 100%;
+    display: block;
+    margin: 6px 0;
+}
+
+/* POPUP */
+
+.ol-popup {
+    display: none;
+    position: absolute;
+    background: white;
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccd5df;
+    box-shadow: 0 4px 15px #0003;
+    min-width: 260px;
+    max-width: 340px;
+}
+
+#popup-closer {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#popup-content {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102c44;
+    color: #dce7ef;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+}
+
+/* SCROLLBAR */
+
+#sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+    background: #a6b8c7;
+    border-radius: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    #sidebar {
+        width: 220px;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .header-info {
+        display: none;
+    }
+
+    #toolbar button {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media print {
+    #sidebar,
+    #toolbar,
+    #coordinates {
+        display: none;
+    }
+}
+
+/* RESPONSIVE DESIGN - TELEFON DHE TABLET */
+
+#toolbar #toggle-sidebar {
+    display: none;
+}
+
+@media screen and (max-width: 1024px) {
+
+    #header {
+        padding: 12px 15px;
+    }
+
+    #header h1 {
+        font-size: 20px;
+    }
+
+    #header p {
+        font-size: 12px;
+    }
+
+    .header-info {
+        display: none;
+    }
+
+    #toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    #toolbar button {
+        font-size: 12px;
+        padding: 10px;
+        min-height: 40px;
+    }
+
+    #toolbar #toggle-sidebar {
+        display: inline-flex;
+        align-items: center;
+        background: #2563eb;
+        color: white;
+        font-weight: bold;
+    }
+
+    #workspace {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 290px;
+        max-width: 85%;
+        height: auto;
+        box-sizing: border-box;
+        z-index: 1000;
+        background: white;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        box-shadow: 3px 0 12px rgba(0,0,0,0.2);
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    #map-container {
+        width: 100%;
+        min-width: 0;
+        flex: 1;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+
+    #coordinates {
+        font-size: 10px;
+        max-width: 90%;
+    }
+
+    footer {
+        font-size: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    #header h1 {
+        font-size: 17px;
+    }
+
+    #toolbar button {
+        flex: 1 1 28%;
+        font-size: 11px;
+    }
+
+    #sidebar {
+        width: 280px;
+    }
+
+    .ol-popup {
+        max-width: 75vw !important;
+        box-sizing: border-box;
+    }
+
+    #sidebar input[type="checkbox"],
+    #sidebar input[type="radio"] {
+        width: 18px;
+        height: 18px;
+    }
+}

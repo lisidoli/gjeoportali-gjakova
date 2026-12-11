@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gjeoportali i Gjakovës</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css">
+
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="brand">
+            <h1>GJEOPORTALI I GJAKOVËS</h1>
+            <p>Komasacioni dhe të dhënat gjeohapësinore</p>
+        </div>
+
+        <div class="header-info">
+            WebGIS | Gjakovë
+        </div>
+    </header>
+
+<nav id="toolbar">
+
+    <button id="toggle-sidebar"
+            aria-controls="sidebar"
+            aria-expanded="false">
+        ☰ Shtresat
+    </button>
+
+    <button id="home">Pamja fillestare</button>
+    <button id="identify">Identifikimi</button>
+    <button id="measure-distance">Distanca</button>
+    <button id="measure-area">Sipërfaqja</button>
+    <button id="compare">Krahasimi</button>
+    <button id="statistics">Statistikat</button>
+    <button id="spatial-analysis">Analiza hapësinore</button>
+    <button id="print">Printimi</button>
+    <button id="clear">Pastro</button>
+
+</nav>
+
+    <main id="workspace">
+
+        <aside id="sidebar">
+
+            <h2>Kërkimi</h2>
+
+            <div class="search-box">
+                <input type="text" id="search-input"
+                placeholder="Numri i parcelës...">
+                <button id="search-button">Kërko</button>
+            </div>
+
+            <h2>Hartat bazë</h2>
+
+            <label>
+                <input type="radio" name="basemap"
+                value="osm" checked>
+                OpenStreetMap
+            </label>
+
+            <label>
+                <input type="radio" name="basemap"
+                value="satellite">
+                Ortofoto satelitore
+            </label>
+
+            <h2>Shtresat gjeohapësinore</h2>
+
+            <h3>Komasacioni</h3>
+
+            <label>
+                <input type="checkbox" data-layer="blloku_para">
+                Blloqet para komasacionit
+            </label>
+
+            <label>
+                <input type="checkbox" data-layer="blloku_pas">
+                Blloqet pas komasacionit
+            </label>
+
+            <label>
+                <input type="checkbox" data-layer="parcelat_para">
+                Parcelat para komasacionit
+            </label>
+
+            <label>
+                <input type="checkbox" data-layer="parcelat_pas">
+                Parcelat pas komasacionit
+            </label>
+
+            <h3>Infrastruktura</h3>
+
+            <label>
+                <input type="checkbox" data-layer="rruget">
+                Rrugët
+            </label>
+
+            <label>
+                <input type="checkbox" data-layer="Lumenjt">
+                Lumenjtë
+            </label>
+
+            <label>
+                <input type="checkbox" data-layer="kufiri_zonave">
+                Kufiri i zonave
+            </label>
+
+            <h3>Institucionet</h3>
+
+            <label>
+                <input type="checkbox"
+                data-layer="institucionet_publike">
+                Institucionet publike
+            </label>
+
+            <label>
+                <input type="checkbox"
+                data-layer="institucionet_private">
+                Institucionet private
+            </label>
+
+            <h3>Rrjeti gjeodezik</h3>
+
+            <label>
+                <input type="checkbox"
+                data-layer="pikat_trigonometrike">
+                Pikat trigonometrike
+            </label>
+
+            <h2>Legjenda</h2>
+            <div id="legend"></div>
+
+        </aside>
+
+        <section id="map-container">
+
+            <div id="map"></div>
+
+            <div id="popup" class="ol-popup">
+                <button id="popup-closer">×</button>
+                <div id="popup-content"></div>
+            </div>
+
+            <div id="coordinates">
+                Koordinatat: —
+            </div>
+
+            <div id="scale"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>Gjeoportali i Gjakovës | 2026</span>
+        <span>Autor: Lisi Doli</span>
+        <span>QGIS | GeoServer | OpenLayers</span>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.15.0/dist/proj4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+<script src="js/script.js?v=12"></script>
+
+</body>
+</html>
